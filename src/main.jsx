@@ -728,7 +728,7 @@ function App() {
         <div className="section-inner profile-grid">
           <div className="portrait-card">
             <div className="portrait">
-              <img src="./assets/profile-studio.png" alt="比度制造工作室环境" />
+              <img src="./assets/profile-studio.jpg" alt="比度制造工作室环境" />
             </div>
             <div className="portrait-caption">
               <strong>产品平面摄影师 / AI 设计师 / 品牌设计师</strong>
