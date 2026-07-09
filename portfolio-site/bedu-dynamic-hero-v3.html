@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeDU Dynamic Hero V3</title>
+    <style>
+      :root {
+        --orange: #df3500;
+        --black: #050505;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        min-width: 1180px;
+        height: 100%;
+        overflow: hidden;
+        background: var(--orange);
+        font-family: Inter, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      .hero {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: var(--orange);
+        color: #fff;
+      }
+
+      .hero-video,
+      .hero-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-video {
+        z-index: 1;
+      }
+
+      .hero-canvas {
+        z-index: 0;
+      }
+
+      .shade {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: radial-gradient(circle at 73% 46%, rgba(255, 255, 255, 0.08), transparent 24%);
+        pointer-events: none;
+      }
+
+      .inner {
+        position: relative;
+        z-index: 3;
+        width: min(calc(100% - 96px), 1700px);
+        height: 100%;
+        margin: 0 auto;
+      }
+
+      .topline {
+        position: absolute;
+        top: 48px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.36;
+      }
+
+      .topline p {
+        margin: 0;
+      }
+
+      .wordmark {
+        position: absolute;
+        left: 50%;
+        top: 54%;
+        width: 100vw;
+        transform: translate(-50%, -50%);
+        color: var(--black);
+        font-family: "Arial Black", Impact, Inter, Arial, sans-serif;
+        font-size: clamp(300px, 40.5vw, 720px);
+        font-weight: 1000;
+        line-height: 0.78;
+        letter-spacing: -0.075em;
+        text-align: center;
+        white-space: nowrap;
+        user-select: none;
+      }
+
+      .statement {
+        position: absolute;
+        left: 52.5%;
+        top: 55%;
+        width: min(820px, 45vw);
+        transform: translateY(-10%);
+      }
+
+      h1 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(48px, 3.9vw, 78px);
+        font-weight: 900;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      h1 span {
+        display: block;
+      }
+
+      .tags {
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        gap: 42px;
+        margin-top: 40px;
+      }
+
+      .tags span {
+        display: grid;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .tags small {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .footer {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 48px;
+        display: flex;
+        justify-content: space-between;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <canvas class="hero-canvas" id="heroCanvas"></canvas>
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline></video>
+      <div class="shade"></div>
+
+      <div class="inner">
+        <div class="topline">
+          <p>这里有一种「比较的视觉」<br />能「体现价值」</p>
+          <p>Copyright@BeduVision&nbsp;&nbsp;All Rights Reserved</p>
+        </div>
+
+        <div class="wordmark">BeDU</div>
+
+        <div class="statement">
+          <h1>There is a comparative vision<span>Can reflect the value.</span></h1>
+          <div class="tags">
+            <span>【电商视觉】<small>E-commerce vision</small></span>
+            <span>【电商摄影】<small>E-commerce photography</small></span>
+            <span>【电商视频】<small>E-commerce video</small></span>
+            <span>【摄影基地】<small>Photographic base</small></span>
+          </div>
+        </div>
+
+        <div class="footer">
+          <span>BeduVision Version 3.0 | Dynamic Hero</span>
+          <span>01</span>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const canvas = document.getElementById('heroCanvas')
+      const video = document.getElementById('heroVideo')
+      const ctx = canvas.getContext('2d')
+
+      function resize() {
+        const ratio = window.devicePixelRatio || 1
+        canvas.width = Math.floor(window.innerWidth * ratio)
+        canvas.height = Math.floor(window.innerHeight * ratio)
+      }
+
+      function draw(time) {
+        const t = time * 0.001
+        const w = canvas.width
+        const h = canvas.height
+
+        ctx.fillStyle = '#df3500'
+        ctx.fillRect(0, 0, w, h)
+
+        const glow = ctx.createRadialGradient(
+          w * (0.72 + Math.sin(t * 0.18) * 0.035),
+          h * (0.46 + Math.cos(t * 0.22) * 0.025),
+          0,
+          w * 0.72,
+          h * 0.46,
+          w * 0.42,
+        )
+        glow.addColorStop(0, 'rgba(255, 255, 255, 0.18)')
+        glow.addColorStop(0.42, 'rgba(255, 105, 48, 0.12)')
+        glow.addColorStop(1, 'rgba(223, 53, 0, 0)')
+        ctx.fillStyle = glow
+        ctx.fillRect(0, 0, w, h)
+
+        ctx.save()
+        ctx.globalAlpha = 0.08
+        ctx.strokeStyle = '#ffffff'
+        ctx.lineWidth = Math.max(1, window.devicePixelRatio || 1)
+        for (let x = -180; x < w + 180; x += 112) {
+          const drift = Math.sin(t * 0.42 + x * 0.01) * 18
+          ctx.beginPath()
+          ctx.moveTo(x + drift, 0)
+          ctx.lineTo(x - 300 + drift, h)
+          ctx.stroke()
+        }
+        ctx.restore()
+
+        ctx.save()
+        ctx.translate(Math.sin(t * 0.28) * 38, Math.cos(t * 0.23) * 26)
+        ctx.globalAlpha = 0.16
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.44)'
+        ctx.fillRect(w * 0.64, h * 0.23, w * 0.1, h * 0.58)
+        ctx.fillRect(w * 0.82, h * 0.42, w * 0.08, h * 0.3)
+        ctx.restore()
+
+        ctx.save()
+        ctx.globalAlpha = 0.44
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.34)'
+        const scanY = ((t * 92) % (h + 240)) - 120
+        ctx.fillRect(0, scanY, w, Math.max(2, window.devicePixelRatio || 1))
+        ctx.restore()
+
+        requestAnimationFrame(draw)
+      }
+
+      resize()
+      window.addEventListener('resize', resize)
+      requestAnimationFrame(draw)
+
+      if (canvas.captureStream) {
+        video.srcObject = canvas.captureStream(30)
+        video.play().catch(() => {})
+      }
+    </script>
+  </body>
+</html>
